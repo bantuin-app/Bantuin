@@ -1,0 +1,11 @@
+{
+  "name": "bantuin-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page & unduhan APK aplikasi Bantuin",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
