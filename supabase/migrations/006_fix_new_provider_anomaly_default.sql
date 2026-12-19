@@ -97,13 +97,13 @@ begin
     end if;
 end $$;
 
--- Backfill mitra baru / belum memiliki ulasan yang sebelumnya salah ter-flag anomali
-update public.provider_profiles
-set trust_score = 70,
-    flag_anomaly = false,
-    badge = 'NEW'
-where rating_avg is null
-  and coalesce(cancel_rate, 0) <= 20
-  and flag_anomaly = true;
+-- Backfill seluruh mitra menggunakan fungsi refresh_provider_trust yang sudah diperbaiki
+do $$
+declare provider record;
+begin
+    for provider in select user_id from public.provider_profiles order by user_id loop
+        perform public.refresh_provider_trust(provider.user_id);
+    end loop;
+end $$;
 
 commit;
